@@ -120,6 +120,9 @@ Returns the image URL for a specific product.
 
 ---
 
+
+---
+
 ## 5. Get Vendor Wallet Info
 
 **URL:** `/api/users/[userId]/wallet`
@@ -147,3 +150,74 @@ Returns wallet info for a vendor.
 
 **Errors:**
 - 404 if vendor or wallet info not found.
+
+---
+
+## 6. Get Seller Orders
+
+**URL:** `/api/users/[userId]/orders`
+
+**Method:** GET
+
+**Description:**
+Returns all orders that include products sold by the vendor (userId).
+
+**URL Params:**
+- `userId` (string, required): The vendor's user ID.
+
+**Response Example:**
+```json
+[
+  {
+    "order_id": 191282,
+    "order_date": "2025-11-20 09:55:04",
+    "order_status": "wc-completed"
+  },
+  ...
+]
+```
+
+**Errors:**
+- 404 if no orders found for this vendor.
+
+---
+
+## 7. Get Seller Order Details
+
+**URL:** `/api/users/[userId]/orders/[orderId]`
+
+**Method:** GET
+
+**Description:**
+Returns details for a specific order, showing only the seller's products in that order, with quantity and buyer info.
+
+**URL Params:**
+- `userId` (string, required): The vendor's user ID.
+- `orderId` (string, required): The order's ID.
+
+**Response Example:**
+```json
+{
+  "order_id": 191282,
+  "order_date": "2025-11-20 09:55:04",
+  "order_status": "wc-completed",
+  "buyer_id": 1,
+  "buyer_email": "ileycomshop@gmail.com",
+  "buyer_name": "ILEYCOM",
+  "billing_email": "manebghs@gmail.com",
+  "billing_phone": "58553742",
+  "billing_first_name": "Manel",
+  "billing_last_name": "Shabou",
+  "products": [
+    {
+      "product_id": "69264",
+      "product_title": "Tableau décoratif beige avec cadre noir \"Hob\" - Brodé à la main (60x80 cm)",
+      "quantity": "1"
+    }
+    // ... more products for this seller in this order
+  ]
+}
+```
+
+**Errors:**
+- 404 if order not found or no products for this seller in the order.
