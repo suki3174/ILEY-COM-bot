@@ -1,3 +1,5 @@
+// Next.js API route for getting a user's product details
+
 import { NextRequest, NextResponse } from 'next/server';
 import { getProductById } from '@/lib/products';
 import { getUserProducts } from '@/lib/products';

@@ -1,3 +1,4 @@
+// Next.js API route for getting a seller's order details
 import { NextRequest, NextResponse } from 'next/server';
 import { getSellerOrderDetails } from '@/lib/orders-details';
 
@@ -9,7 +10,6 @@ export async function GET(req: NextRequest, context: { params: Promise<{ userId:
     if (!rows.length) {
       return NextResponse.json({ error: 'Order not found or no products for this seller' }, { status: 404 });
     }
-    // Group products and extract buyer info
     const {
       order_id,
       order_date,

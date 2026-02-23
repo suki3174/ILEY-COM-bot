@@ -1,4 +1,4 @@
-// Next.js API route for getting users
+// Next.js API route for getting sellers
 import { NextRequest, NextResponse } from 'next/server';
 import { getUsers } from '@/lib/users';
 

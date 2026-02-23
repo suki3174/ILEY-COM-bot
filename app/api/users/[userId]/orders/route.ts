@@ -1,3 +1,4 @@
+// Next.js API route for getting a seller's orders
 import { NextRequest, NextResponse } from 'next/server';
 import { getSellerOrders } from '@/lib/orders';
 
